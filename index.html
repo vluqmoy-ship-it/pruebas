@@ -327,6 +327,23 @@
       box-shadow: 2px 2px 0 var(--ciruela-noche);
     }
 
+    .btn-outline {
+      background-color: #FFFFFF;
+      color: var(--ciruela-noche);
+      box-shadow: 4px 4px 0 var(--rosa-sello);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--papel-carta);
+      transform: translate(-1px, -1px);
+      box-shadow: 6px 6px 0 var(--rosa-sello);
+    }
+
+    .btn-outline:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--rosa-sello);
+    }
+
     .btn-link {
       border: none;
       color: var(--ciruela-noche);
@@ -426,34 +443,142 @@
       background-color: var(--rosa-sello);
     }
 
-      <!-- SECCIÓN 1: HERO -->
-    <section id="inicio" class="hero-section section-light">
-      <div class="container hero-centered">
-        <span class="hero-eyebrow">Acompañamiento terapéutico y habilidades emocionales</span>
+    /* ==========================================================================
+       SECCIÓN 1: HERO (Centrado con notas tipo chincheta)
+       ========================================================================== */
+    .hero-section {
+      padding: 5rem 0 5.5rem;
+      border-bottom: 2px solid var(--rosa-sello);
+    }
 
-        <h1>
-          Terapia online<br>
-          que se <span class="hero-highlight">adapta a ti</span>.
-        </h1>
+    .hero-centered {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 960px;
+      margin: 0 auto;
+    }
 
-        <p class="hero-subtitle">
-          Cercana, práctica y basada en la evidencia.
-        </p>
+    .hero-eyebrow {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ciruela-media);
+      background-color: #FFFFFF;
+      border: 1.5px dashed var(--rosa-sello);
+      padding: 0.45rem 1.25rem;
+      border-radius: 3px;
+      margin-bottom: 2rem;
+    }
 
-        <ul class="hero-notes" aria-label="Áreas de trabajo">
-          <li><a href="#sesiones" class="hero-note">Gestión de emociones</a></li>
-          <li><a href="#sesiones" class="hero-note">Autocuidado y autoestima</a></li>
-          <li><a href="#sesiones" class="hero-note">Rumia y pensamientos intrusivos</a></li>
-          <li><a href="#sesiones" class="hero-note">Hábitos digitales</a></li>
-        </ul>
+    .hero-centered h1 {
+      font-size: clamp(2.6rem, 6vw, 4.1rem);
+      line-height: 1.15;
+      color: var(--ciruela-noche);
+      margin-bottom: 1.25rem;
+    }
 
-        <div class="hero-actions">
-          <a href="#contacto" class="btn btn-yellow">Contacto →</a>
-          <a href="#sobre-mi" class="btn btn-outline">Conocer más</a>
-        </div>
-      </div>
-    </section>
+    /* Subrayado estilo marcador rosa debajo de "adapta a ti" */
+    .hero-highlight {
+      position: relative;
+      display: inline-block;
+      color: var(--ciruela-noche);
+      z-index: 1;
+    }
 
+    .hero-highlight::after {
+      content: "";
+      position: absolute;
+      left: -2%;
+      right: -2%;
+      bottom: 0.08em;
+      height: 0.28em;
+      background-color: var(--rosa-sello);
+      z-index: -1;
+      transform: rotate(-0.8deg);
+      border-radius: 2px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 400;
+      color: var(--ciruela-media);
+      margin-bottom: 2.75rem;
+      max-width: 56ch;
+      line-height: 1.6;
+    }
+
+    /* Etiquetas de áreas inclinadas con chincheta */
+    .hero-notes {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.4rem 1.25rem;
+      max-width: 860px;
+      margin: 0 auto 3rem;
+      padding: 0;
+    }
+
+    .hero-note {
+      position: relative;
+      display: inline-block;
+      background-color: #FFFFFF;
+      color: var(--ciruela-noche);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.85rem 1.5rem 0.75rem;
+      border: 1.5px solid rgba(46, 26, 43, 0.18);
+      border-radius: 3px;
+      box-shadow: var(--shadow-light);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    /* Chincheta superior */
+    .hero-note::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: var(--rosa-intenso);
+      border: 1.5px solid var(--ciruela-noche);
+      box-shadow: 0 2px 3px rgba(46, 26, 43, 0.25);
+    }
+
+    .hero-notes li:nth-child(even) .hero-note::before {
+      background-color: var(--mantequilla);
+    }
+
+    /* Inclinación ligera alterna estilo artesanal */
+    .hero-notes li:nth-child(1) .hero-note { transform: rotate(-1.5deg); }
+    .hero-notes li:nth-child(2) .hero-note { transform: rotate(1.2deg); }
+    .hero-notes li:nth-child(3) .hero-note { transform: rotate(-1.2deg); }
+    .hero-notes li:nth-child(4) .hero-note { transform: rotate(1.5deg); }
+
+    .hero-note:hover {
+      transform: rotate(0deg) translateY(-3px) !important;
+      background-color: var(--papel-carta);
+      box-shadow: 0 10px 22px rgba(46, 26, 43, 0.14);
+    }
+
+    /* Botones centrados */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1.15rem;
+    }
 
     /* ==========================================================================
        SECCIÓN 2: SESIONES INDIVIDUALES Y PESTAÑAS
@@ -1067,7 +1192,6 @@
        ADAPTACIÓN RESPONSIVE (TABLETS Y MÓVILES)
        ========================================================================== */
     @media (max-width: 960px) {
-      .hero-grid,
       .about-grid,
       .contact-grid {
         grid-template-columns: 1fr;
@@ -1113,7 +1237,16 @@
       }
 
       .hero-section {
-        padding: 3.25rem 0 3.75rem;
+        padding: 3.75rem 0 4.25rem;
+      }
+
+      .hero-notes {
+        gap: 1.1rem 0.9rem;
+      }
+
+      .hero-note {
+        font-size: 0.85rem;
+        padding: 0.75rem 1.2rem 0.65rem;
       }
 
       .pillars-grid {
@@ -1121,13 +1254,14 @@
       }
 
       .hero-actions {
+        width: 100%;
         flex-direction: column;
-        align-items: stretch;
+        align-items: center;
       }
 
-      .hero-actions .btn-link {
-        text-align: center;
-        align-self: center;
+      .hero-actions .btn {
+        width: 100%;
+        max-width: 280px;
       }
 
       /* En móvil: pista alineada a la derecha apuntando hacia la primera pestaña lateral */
@@ -1241,32 +1375,29 @@
   <main>
     <!-- 1. SECCIÓN HERO (FONDO CLARO #FAF3F4) -->
     <section id="inicio" class="hero-section section-light">
-      <div class="container hero-grid">
-        <div>
-          <h1>Construye una vida con
-            <span class="marker-pink">sentido
-              <svg class="marker-pink-stroke" viewBox="0 0 220 72" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M8,22 C55,14 155,13 212,19 C216,20 214,29 208,30 C148,33 52,32 5,36 C2,36 4,47 11,47 C72,46 158,44 214,49 C218,50 215,61 206,61 C145,62 60,60 12,63" fill="none" stroke="#E8AABB" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
-              </svg>
-            </span>
-          </h1>
-          <p class="hero-subtitle">Acompañamiento terapéutico y entrenamiento en habilidades emocionales</p>
-          <div class="hero-actions">
-            <a href="#contacta" class="btn btn-yellow">Contacto</a>
-            <a href="#sesiones" class="btn btn-link">Conocer más</a>
-          </div>
-        </div>
+      <div class="container hero-centered">
+        <span class="hero-eyebrow">Acompañamiento terapéutico y habilidades emocionales</span>
 
-        <aside class="areas-board" aria-labelledby="titulo-terapia-online">
-          <div class="washi-tape" aria-hidden="true"></div>
-          <h2 id="titulo-terapia-online" class="areas-title">Terapia online</h2>
-          <ul class="areas-list">
-            <li><a href="#sesiones" data-target-tab="tab-emociones">Gestión de emociones</a></li>
-            <li><a href="#sesiones" data-target-tab="tab-autocuidado">Autocuidado y autoestima</a></li>
-            <li><a href="#sesiones" data-target-tab="tab-rumia">Reducción de la rumia y pensamientos intrusivos</a></li>
-            <li><a href="#sesiones" data-target-tab="tab-tecnologia">Uso problemático de tecnología (redes sociales, videojuegos...)</a></li>
-          </ul>
-        </aside>
+        <h1>
+          Terapia online<br>
+          que se <span class="hero-highlight">adapta a ti</span>.
+        </h1>
+
+        <p class="hero-subtitle">
+          Cercana, práctica y basada en la evidencia.
+        </p>
+
+        <ul class="hero-notes" aria-label="Áreas de trabajo">
+          <li><a href="#sesiones" class="hero-note" data-target-tab="tab-emociones">Gestión de emociones</a></li>
+          <li><a href="#sesiones" class="hero-note" data-target-tab="tab-autocuidado">Autocuidado y autoestima</a></li>
+          <li><a href="#sesiones" class="hero-note" data-target-tab="tab-rumia">Rumia y pensamientos intrusivos</a></li>
+          <li><a href="#sesiones" class="hero-note" data-target-tab="tab-tecnologia">Hábitos digitales</a></li>
+        </ul>
+
+        <div class="hero-actions">
+          <a href="#contacta" class="btn btn-yellow">Contacto →</a>
+          <a href="#sesiones" class="btn btn-outline">Conocer más</a>
+        </div>
       </div>
     </section>
 
@@ -1523,7 +1654,7 @@
 
             <p class="form-privacy">Tus datos no se comparten con nadie. Te escribiré para contestar tus dudas o agendar una sesión.</p>
 
-            <button type="submit" class="btn btn-yellow">Pedir más información →</button>
+            <button type="submit" class="btn btn-yellow">Pedir más información </button>
           </form>
 
           <div id="formConfirmation" class="form-confirmation" role="status" aria-live="polite">
@@ -1604,8 +1735,8 @@
       tab.addEventListener('click', () => activateTab(tab));
     });
 
-    // Enlaces interactivos desde la tarjeta del Hero hacia cada pestaña
-    document.querySelectorAll('.areas-list a[data-target-tab]').forEach(link => {
+    // Enlaces interactivos desde las notas del Hero hacia cada pestaña
+    document.querySelectorAll('.hero-notes a[data-target-tab]').forEach(link => {
       link.addEventListener('click', () => {
         const targetTab = document.getElementById(link.getAttribute('data-target-tab'));
         activateTab(targetTab);
