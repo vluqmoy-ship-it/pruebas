@@ -575,11 +575,10 @@
     }
 
     .hero-note-wrap:nth-child(3)::before {
-      background-color: rgba(243, 233, 216, 0.92);
-      border-left: 1px dashed rgba(46, 26, 43, 0.15);
-      border-right: 1px dashed rgba(46, 26, 43, 0.15);
-      transform: translateX(-50%) rotate(-2deg);
+    background-color: rgba(155, 78, 104, 0.35);
+    transform: translateX(-50%) rotate(-2deg);
     }
+
 
     .hero-note-wrap:nth-child(4)::before {
       background-color: rgba(232, 170, 187, 0.72);
@@ -1143,8 +1142,18 @@
     }
 
     .contact-card .btn-primary {
-      width: 100%;
-    }
+  width: 100%;
+  background-color: var(--ciruela-noche);
+  color: var(--mantequilla);
+  border: 1.5px solid var(--mantequilla);
+}
+
+.contact-card .btn-primary:hover {
+  background-color: var(--rosa-sello);
+  border-color: var(--rosa-sello);
+  color: var(--ciruela-noche);
+}
+
 
     .form-confirmation {
       display: none;
@@ -1652,8 +1661,8 @@
       <div class="container contact-grid">
         <div>
           <span class="tag-label">Contacto</span>
-          <h2>Da el primer paso</h2>
-          <p>No hace falta saber con exactitud qué te pasa ni tener las palabras exactas. Puedes llegar con dudas, con cansancio o con ganas de hacer algo diferente. Eso ya es suficiente para empezar.</p>
+          <h2>Elige cuidarte</h2>
+          <p>Puedes escribirme para agendar una sesión, informarte o preguntarme lo que necesites sobre mi forma de trabajar sin ningún tipo de compromiso.</p>
 
           <div class="contact-details">
             <a href="mailto:contacto@serelpis.com">contacto@serelpis.com</a>
