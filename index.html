@@ -426,102 +426,34 @@
       background-color: var(--rosa-sello);
     }
 
-    /* ==========================================================================
-       SECCIÓN 1: HERO
-       ========================================================================== */
-    .hero-section {
-      padding: 5rem 0 5.5rem;
-      border-bottom: 2px solid var(--rosa-sello);
-    }
+      <!-- SECCIÓN 1: HERO -->
+    <section id="inicio" class="hero-section section-light">
+      <div class="container hero-centered">
+        <span class="hero-eyebrow">Acompañamiento terapéutico y habilidades emocionales</span>
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 3.5rem;
-      align-items: center;
-    }
+        <h1>
+          Terapia online<br>
+          que se <span class="hero-highlight">adapta a ti</span>.
+        </h1>
 
-    .hero-subtitle {
-      font-family: var(--font-body);
-      font-size: 1.12rem;
-      font-weight: 500;
-      color: var(--ciruela-media);
-      margin-bottom: 2rem;
-      max-width: 50ch;
-      line-height: 1.6;
-    }
+        <p class="hero-subtitle">
+          Cercana, práctica y basada en la evidencia.
+        </p>
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1.75rem;
-    }
+        <ul class="hero-notes" aria-label="Áreas de trabajo">
+          <li><a href="#sesiones" class="hero-note">Gestión de emociones</a></li>
+          <li><a href="#sesiones" class="hero-note">Autocuidado y autoestima</a></li>
+          <li><a href="#sesiones" class="hero-note">Rumia y pensamientos intrusivos</a></li>
+          <li><a href="#sesiones" class="hero-note">Hábitos digitales</a></li>
+        </ul>
 
-    .areas-board {
-      background-color: var(--ciruela-noche);
-      border: 1px dashed rgba(243, 233, 216, 0.35);
-      border-radius: var(--radius-md);
-      padding: 2rem 1.75rem;
-      position: relative;
-      box-shadow: var(--shadow-light);
-    }
+        <div class="hero-actions">
+          <a href="#contacto" class="btn btn-yellow">Contacto →</a>
+          <a href="#sobre-mi" class="btn btn-outline">Conocer más</a>
+        </div>
+      </div>
+    </section>
 
-    .areas-title {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      color: var(--mantequilla);
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.65rem;
-      border-bottom: 1px dashed rgba(243, 233, 216, 0.25);
-    }
-
-    .areas-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .areas-list li a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      background-color: var(--rosa-fondo-claro);
-      color: var(--ciruela-noche);
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 0.75rem 1rem;
-      border-radius: var(--radius-sm);
-      border-left: 5px solid var(--rosa-sello);
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
-      transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .areas-list li:nth-child(even) a {
-      border-left-color: var(--mantequilla);
-    }
-
-    .areas-list li a::after {
-      content: "→";
-      font-size: 1rem;
-      opacity: 0.65;
-      transition: transform 0.16s ease, opacity 0.16s ease;
-      flex-shrink: 0;
-    }
-
-    .areas-list li a:hover {
-      transform: translateX(4px);
-      background-color: #FFFFFF;
-      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
-    }
-
-    .areas-list li a:hover::after {
-      transform: translateX(3px);
-      opacity: 1;
-    }
 
     /* ==========================================================================
        SECCIÓN 2: SESIONES INDIVIDUALES Y PESTAÑAS
