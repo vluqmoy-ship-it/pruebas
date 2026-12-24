@@ -17,11 +17,13 @@
       --mauve: #8f4f6b;
       --rose-cover: #c8a2ac;
       --rose-spine: #7b4e5c;
-      --rose-soft: #e9ced6;
-      --paper: #f6f0e1;
-      --paper-line: #e4dbc8;
-      --tape-pink: rgba(219, 173, 189, 0.72);
-      --tape-cream: rgba(236, 224, 198, 0.85);
+      --cloth-taupe: #b9aca2;
+      --cloth-dark: #94867c;
+      --paper: #f6f0e4;
+      --paper-shade: #e7ddca;
+      --paper-edge: #d7ccb8;
+      --tape-pink: rgba(226, 178, 194, 0.78);
+      --tape-cream: rgba(236, 224, 198, 0.88);
       --gold-outline: #e2c97c;
       --text-main: #2a1826;
       --text-muted: #5a4253;
@@ -98,17 +100,16 @@
     /* ========== HERO ========== */
     .hero {
       position: relative;
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 64px 6vw 80px;
+      padding: 56px 5vw 80px;
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 0.95fr 1.05fr;
       align-items: center;
-      gap: 48px;
+      gap: 44px;
       min-height: calc(100vh - 82px);
     }
 
-    /* Decoraciones suaves de fondo */
     .deco-wave {
       position: absolute;
       top: 28px;
@@ -120,7 +121,7 @@
 
     .deco-leaf {
       position: absolute;
-      bottom: 24px;
+      bottom: 20px;
       right: 2vw;
       width: 90px;
       opacity: 0.4;
@@ -130,12 +131,12 @@
     /* ========== COLUMNA IZQUIERDA ========== */
     .hero-copy h1 {
       font-family: var(--font-serif);
-      font-size: clamp(2.8rem, 5vw, 4.3rem);
+      font-size: clamp(2.6rem, 4.6vw, 4.1rem);
       font-weight: 500;
       line-height: 1.08;
       letter-spacing: -0.02em;
       color: var(--plum-dark);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero-copy h1 span {
@@ -143,24 +144,24 @@
     }
 
     .subtitle {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--text-muted);
-      margin-bottom: 34px;
+      margin-bottom: 32px;
     }
 
     .tags-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px 14px;
-      max-width: 520px;
-      margin-bottom: 38px;
+      gap: 14px 12px;
+      max-width: 500px;
+      margin-bottom: 36px;
     }
 
     .note-tag {
       position: relative;
       background: var(--paper);
-      padding: 12px 18px;
-      font-size: 0.85rem;
+      padding: 11px 16px;
+      font-size: 0.84rem;
       color: var(--text-main);
       box-shadow: 0 4px 12px rgba(44, 21, 40, 0.06);
       clip-path: polygon(1% 3%, 98% 0%, 100% 94%, 97% 100%, 2% 97%, 0% 9%);
@@ -174,18 +175,18 @@
     .note-tag::before {
       content: "";
       position: absolute;
-      top: -8px;
+      top: -7px;
       left: 50%;
       transform: translateX(-50%) rotate(-3deg);
-      width: 44px;
-      height: 14px;
+      width: 42px;
+      height: 13px;
       background: var(--tape-pink);
     }
 
     .cta-row {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
       flex-wrap: wrap;
     }
 
@@ -195,12 +196,12 @@
       gap: 10px;
       background: var(--plum-btn);
       color: #fff;
-      padding: 15px 28px;
+      padding: 15px 26px;
       border-radius: 8px;
       text-decoration: none;
       font-family: var(--font-mono);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       box-shadow: 0 10px 24px rgba(45, 20, 44, 0.2);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -213,92 +214,85 @@
     .link-secondary {
       color: var(--text-main);
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       border-bottom: 1.5px solid var(--rose-cover);
       padding-bottom: 3px;
-      transition: color 0.2s ease;
     }
 
-    .link-secondary:hover {
-      color: var(--mauve);
-    }
-
-    /* ========== COLUMNA DERECHA: LIBRO INTERACTIVO ========== */
+    /* ========== ESCENARIO DEL LIBRO ========== */
     .book-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 460px;
+      min-height: 450px;
+      width: 100%;
     }
 
-    /* --- VISTA CERRADA (inclinado hacia la izquierda) --- */
+    /* ========== LIBRO CERRADO REALISTA ========== */
     .book-closed-wrapper {
-      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
     }
 
     .book-closed {
       position: relative;
-      width: 310px;
-      height: 405px;
-      background: linear-gradient(135deg, #cfaab4 0%, #bd939f 100%);
-      border-radius: 6px 14px 14px 6px;
+      width: 300px;
+      height: 395px;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgba(44,21,40,0.04) 0 1px, transparent 1px 3px),
+        linear-gradient(140deg, #c2b5ab 0%, #a99b91 100%);
+      border-radius: 5px 12px 12px 5px;
+      /* Borde de hojas reales a la derecha */
       box-shadow:
-        -12px 18px 34px rgba(44, 21, 40, 0.18),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.25);
-      transform: rotate(-7deg);
+        6px 0 0 -1px var(--paper),
+        8px 0 0 -1px var(--paper-edge),
+        10px 0 0 -1px var(--paper),
+        12px 0 0 -1px var(--paper-edge),
+        14px 2px 0 0 #94867c,
+        -12px 20px 32px rgba(44, 21, 40, 0.22);
+      transform: rotate(-6deg);
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 24px 28px 54px;
+      padding: 28px 24px 28px 50px;
       transition: transform 0.35s ease, box-shadow 0.35s ease;
       user-select: none;
     }
 
     .book-closed:hover {
-      transform: rotate(-4deg) translateY(-6px);
-      box-shadow: -14px 24px 40px rgba(44, 21, 40, 0.22);
+      transform: rotate(-3deg) translateY(-6px);
+      box-shadow:
+        6px 0 0 -1px var(--paper),
+        8px 0 0 -1px var(--paper-edge),
+        10px 0 0 -1px var(--paper),
+        12px 0 0 -1px var(--paper-edge),
+        14px 2px 0 0 #94867c,
+        -16px 26px 38px rgba(44, 21, 40, 0.26);
     }
 
-    /* Lomo del libro */
     .book-spine {
       position: absolute;
       top: 0;
       left: 0;
-      width: 38px;
+      width: 34px;
       height: 100%;
-      background: linear-gradient(90deg, #693e4c 0%, var(--rose-spine) 75%, #653a48 100%);
-      border-radius: 6px 0 0 6px;
-      box-shadow: inset -3px 0 6px rgba(0, 0, 0, 0.18);
+      background: linear-gradient(90deg, #685c54 0%, #8e8076 70%, #63574f 100%);
+      border-radius: 5px 0 0 5px;
+      box-shadow: inset -4px 0 8px rgba(0, 0, 0, 0.2);
     }
 
-    /* Textura de tela en la portada */
-    .book-closed::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background-image:
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 4px),
-        repeating-linear-gradient(90deg, rgba(44,21,40,0.04) 0 1px, transparent 1px 4px);
-      pointer-events: none;
-    }
-
-    /* Etiqueta de papel en portada */
     .cover-label {
       position: relative;
       z-index: 2;
       background: var(--paper);
-      padding: 24px 20px;
+      padding: 24px 18px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 6px 16px rgba(44, 21, 40, 0.12);
+      box-shadow: 0 6px 16px rgba(44, 21, 40, 0.14);
       transform: rotate(1.5deg);
     }
 
@@ -306,26 +300,19 @@
     .cover-label::after {
       content: "";
       position: absolute;
-      width: 48px;
-      height: 14px;
-      background: var(--tape-cream);
-      top: -7px;
+      width: 44px;
+      height: 13px;
+      background: var(--tape-pink);
+      top: -6px;
     }
 
-    .cover-label::before {
-      left: -10px;
-      transform: rotate(-32deg);
-    }
-
-    .cover-label::after {
-      right: -10px;
-      transform: rotate(28deg);
-    }
+    .cover-label::before { left: -10px; transform: rotate(-32deg); }
+    .cover-label::after { right: -10px; transform: rotate(28deg); }
 
     .cover-label h2 {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       line-height: 1.15;
       color: var(--plum-dark);
       margin-bottom: 10px;
@@ -337,15 +324,14 @@
       color: var(--text-muted);
     }
 
-    /* Pestañas laterales en el libro cerrado */
     .cover-tabs {
       position: absolute;
-      right: -28px;
-      top: 42px;
+      right: -36px;
+      top: 48px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      z-index: 1;
+      z-index: -1;
     }
 
     .cover-tab {
@@ -353,39 +339,33 @@
       color: var(--plum-dark);
       border: none;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      padding: 12px 7px;
-      border-radius: 0 6px 6px 0;
+      padding: 11px 6px;
+      border-radius: 0 5px 5px 0;
       writing-mode: vertical-rl;
       cursor: pointer;
-      box-shadow: 3px 3px 8px rgba(44, 21, 40, 0.1);
-      transition: transform 0.2s ease, background 0.2s ease;
+      box-shadow: 2px 3px 6px rgba(44, 21, 40, 0.12);
     }
 
     .cover-tab:nth-child(2) { background: #ede3d1; }
     .cover-tab:nth-child(3) { background: #d9bac4; }
     .cover-tab:nth-child(4) { background: #e8ded5; }
 
-    .cover-tab:hover {
-      transform: translateX(4px);
-    }
-
-    /* Botón flotante Abrir libro */
     .open-book-btn {
       position: absolute;
-      bottom: 42px;
-      right: -34px;
+      bottom: 38px;
+      right: -32px;
       z-index: 4;
       background: #fffdfb;
       color: var(--plum-dark);
-      border: 1.5px solid #e6d4d8;
+      border: 1.5px solid #dfd3ca;
       border-radius: 999px;
-      padding: 11px 22px;
+      padding: 11px 20px;
       font-family: var(--font-mono);
       font-weight: 700;
-      font-size: 0.88rem;
-      box-shadow: 0 10px 22px rgba(44, 21, 40, 0.15);
+      font-size: 0.85rem;
+      box-shadow: 0 10px 22px rgba(44, 21, 40, 0.18);
       cursor: pointer;
       transition: transform 0.2s ease, background 0.2s ease;
     }
@@ -397,65 +377,173 @@
     }
 
     .hint-caption {
-      margin-top: 26px;
+      margin-top: 28px;
       font-size: 0.78rem;
       color: var(--text-muted);
       text-align: center;
-      max-width: 280px;
-      line-height: 1.45;
+      background: rgba(255, 255, 255, 0.65);
+      padding: 6px 14px;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(44, 21, 40, 0.06);
     }
 
-    /* --- VISTA ABIERTA (dos páginas interactivas) --- */
+    /* ========== LIBRO ABIERTO REALISTA (DESKTOP) ========== */
     .book-open-wrapper {
       display: none;
       width: 100%;
-      max-width: 540px;
+      max-width: 610px;
       animation: openBookAnim 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes openBookAnim {
-      from {
-        opacity: 0;
-        transform: scale(0.9) rotate(-4deg);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) rotate(0deg);
-      }
+      from { opacity: 0; transform: scale(0.92) rotate(-3deg); }
+      to { opacity: 1; transform: scale(1) rotate(0deg); }
     }
 
-    .book-spread {
+    /* Tapa de tela trasera que sobresale */
+    .book-cover-frame {
+      position: relative;
+      padding: 10px 14px 14px 14px;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgba(44,21,40,0.05) 0 1px, transparent 1px 3px),
+        linear-gradient(135deg, #bfb2a7 0%, #a4968b 100%);
+      border-radius: 8px;
+      box-shadow:
+        0 24px 44px rgba(44, 21, 40, 0.22),
+        0 4px 10px rgba(44, 21, 40, 0.14);
+    }
+
+    /* Marcapáginas de tela asomando por abajo */
+    .bookmark-ribbon {
+      position: absolute;
+      bottom: -22px;
+      left: 50%;
+      transform: translateX(-14px);
+      width: 16px;
+      height: 36px;
+      background: linear-gradient(90deg, #b8aba0, #d1c4b8, #a7998d);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+      z-index: 0;
+      box-shadow: 0 4px 8px rgba(44, 21, 40, 0.16);
+    }
+
+    /* Pestañas laterales del libro abierto */
+    .open-side-tabs {
+      position: absolute;
+      right: -18px;
+      top: 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 0;
+    }
+
+    .side-tab {
+      width: 24px;
+      height: 38px;
+      border-radius: 0 4px 4px 0;
+      border: none;
+      cursor: pointer;
+      box-shadow: 2px 2px 6px rgba(44, 21, 40, 0.12);
+      transition: transform 0.2s ease;
+    }
+
+    .side-tab:hover { transform: translateX(4px); }
+    .side-tab.t1 { background: #e8b9c8; }
+    .side-tab.t2 { background: #efe4cf; }
+    .side-tab.t3 { background: #d4a3b5; }
+    .side-tab.t4 { background: #dfd3c3; }
+
+    /* Bloque de hojas con grosor visible en los lados */
+    .book-pages-block {
       position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
       background: var(--paper);
-      border: 10px solid var(--rose-spine);
-      border-radius: 10px;
-      box-shadow: 0 18px 40px rgba(44, 21, 40, 0.18);
-      min-height: 360px;
-      overflow: hidden;
-    }
-
-    .book-spread::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 26px;
-      transform: translateX(-50%);
-      background: linear-gradient(90deg, rgba(44,21,40,0.02), rgba(44,21,40,0.12), rgba(44,21,40,0.02));
-      pointer-events: none;
+      border-radius: 5px;
+      min-height: 390px;
       z-index: 2;
+      /* Capas de papel apilado izquierda y derecha */
+      box-shadow:
+        -3px 0 0 var(--paper),
+        -5px 0 0 var(--paper-edge),
+        -7px 0 0 var(--paper),
+        -9px 0 0 var(--paper-edge),
+        3px 0 0 var(--paper),
+        5px 0 0 var(--paper-edge),
+        7px 0 0 var(--paper),
+        9px 0 0 var(--paper-edge),
+        0 6px 14px rgba(44, 21, 40, 0.16);
     }
 
+    /* Cinta washi rosa superior */
+    .washi-left {
+      position: absolute;
+      top: -12px;
+      left: -14px;
+      width: 72px;
+      height: 20px;
+      background: var(--tape-pink);
+      transform: rotate(-32deg);
+      z-index: 5;
+      box-shadow: 0 2px 5px rgba(44, 21, 40, 0.08);
+    }
+
+    .washi-right {
+      position: absolute;
+      top: -10px;
+      right: 18px;
+      width: 22px;
+      height: 52px;
+      background: var(--tape-pink);
+      transform: rotate(2deg);
+      z-index: 5;
+      box-shadow: 0 2px 5px rgba(44, 21, 40, 0.08);
+    }
+
+    /* Cada página con sombra curva de papel real */
     .page {
-      padding: 28px 22px;
+      position: relative;
+      padding: 32px 26px 46px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      background-image: radial-gradient(#dfd5c3 1px, transparent 1px);
-      background-size: 16px 16px;
+      overflow: hidden;
+    }
+
+    .page-left {
+      border-radius: 4px 0 0 4px;
+      background:
+        linear-gradient(90deg, rgba(160,145,125,0.12) 0%, transparent 8%, transparent 72%, rgba(92,72,58,0.08) 92%, rgba(65,48,38,0.22) 100%),
+        var(--paper);
+    }
+
+    .page-right {
+      border-radius: 0 4px 4px 0;
+      background:
+        linear-gradient(90deg, rgba(65,48,38,0.22) 0%, rgba(92,72,58,0.08) 8%, transparent 28%, transparent 92%, rgba(160,145,125,0.1) 100%),
+        var(--paper);
+    }
+
+    /* Esquina inferior derecha doblada (solo escritorio) */
+    .page-curl {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #fffcf6 0%, #ebe1ce 52%, #d0c3ae 100%);
+      border-top-left-radius: 16px;
+      box-shadow: -3px -3px 8px rgba(44, 21, 40, 0.14);
+      cursor: pointer;
+      z-index: 4;
+      transition: width 0.25s ease, height 0.25s ease;
+    }
+
+    .page-curl:hover {
+      width: 54px;
+      height: 54px;
     }
 
     .page-kicker {
@@ -469,7 +557,7 @@
 
     .page h3 {
       font-family: var(--font-serif);
-      font-size: 1.45rem;
+      font-size: 1.48rem;
       color: var(--plum-dark);
       line-height: 1.2;
       margin-bottom: 12px;
@@ -482,47 +570,64 @@
     }
 
     .page-note {
-      background: #fffdf7;
-      border-left: 3px solid var(--mauve);
-      padding: 12px 14px;
-      font-size: 0.82rem;
-      line-height: 1.5;
-      color: var(--text-main);
-      box-shadow: 0 3px 10px rgba(44, 21, 40, 0.06);
+      position: relative;
+      background: var(--tape-pink);
+      padding: 16px 18px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.25;
+      color: var(--plum-dark);
+      clip-path: polygon(1% 4%, 97% 0%, 100% 93%, 96% 100%, 2% 96%, 0% 8%);
+      box-shadow: 0 5px 12px rgba(44, 21, 40, 0.1);
+      margin-top: 12px;
     }
 
-    .page-controls {
+    .page-paper-note {
+      position: relative;
+      background: #fffdf7;
+      border-left: 3px solid var(--mauve);
+      padding: 14px 16px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      box-shadow: 0 4px 12px rgba(44, 21, 40, 0.08);
+      margin-top: 10px;
+    }
+
+    .page-svg {
+      width: 100%;
+      max-height: 165px;
+      margin: 6px 0;
+    }
+
+    /* Barra inferior de controles dentro del libro */
+    .book-footer-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 16px;
+      margin-top: 28px;
       gap: 10px;
     }
 
     .ctrl-btn {
       background: #fffdfb;
-      border: 1px solid #d9c6cd;
+      border: 1px solid #d9ccc3;
       color: var(--plum-dark);
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       padding: 8px 14px;
       border-radius: 6px;
       cursor: pointer;
-      transition: background 0.2s ease;
+      box-shadow: 0 2px 6px rgba(44, 21, 40, 0.06);
     }
 
-    .ctrl-btn:hover:not(:disabled) {
-      background: var(--rose-soft);
-    }
-
-    .ctrl-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
+    .ctrl-btn:hover:not(:disabled) { background: var(--paper-shade); }
+    .ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .page-indicator {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
@@ -531,13 +636,15 @@
       border: none;
       color: var(--mauve);
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       text-decoration: underline;
       cursor: pointer;
+      display: block;
+      margin: 12px auto 0;
     }
 
-    /* ========== RESPONSIVE ========== */
-    @media (max-width: 960px) {
+    /* ========== RESPONSIVE / MÓVIL (1 HOJA VERTICAL REALISTA) ========== */
+    @media (max-width: 900px) {
       header {
         flex-direction: column;
         gap: 14px;
@@ -551,13 +658,12 @@
 
       .hero {
         grid-template-columns: 1fr;
-        padding-top: 40px;
+        padding: 36px 20px 64px;
         text-align: center;
       }
 
       .tags-grid {
-        margin-left: auto;
-        margin-right: auto;
+        margin: 0 auto 30px;
         justify-content: center;
       }
 
@@ -565,20 +671,45 @@
         justify-content: center;
       }
 
-      .book-stage {
-        margin-top: 24px;
+      .book-closed {
+        transform: rotate(-3deg) scale(0.92);
       }
 
-      .book-spread {
+      /* En móvil el libro abierto muestra 1 sola hoja vertical, con lomo a la izquierda y grosor de hojas a la derecha */
+      .book-open-wrapper {
+        max-width: 360px;
+      }
+
+      .book-cover-frame {
+        padding: 8px 12px 10px 10px;
+        border-radius: 4px 10px 10px 4px;
+      }
+
+      .book-pages-block {
         grid-template-columns: 1fr;
+        min-height: 360px;
+        box-shadow:
+          3px 0 0 var(--paper),
+          5px 0 0 var(--paper-edge),
+          7px 0 0 var(--paper),
+          9px 0 0 var(--paper-edge),
+          0 8px 18px rgba(44, 21, 40, 0.16);
       }
 
-      .book-spread::before {
+      .page-left, .page-right {
+        border-radius: 0 4px 4px 0;
+        text-align: left;
+        background:
+          linear-gradient(90deg, rgba(65,48,38,0.22) 0%, rgba(92,72,58,0.08) 9%, transparent 28%, transparent 94%, rgba(160,145,125,0.12) 100%),
+          var(--paper);
+      }
+
+      .open-side-tabs {
         display: none;
       }
 
-      .page + .page {
-        border-top: 1px dashed #d5cab6;
+      .page.mobile-hidden {
+        display: none;
       }
     }
   </style>
@@ -599,7 +730,6 @@
 
   <!-- SECCIÓN HERO -->
   <main class="hero">
-    <!-- Ondas decorativas -->
     <svg class="deco-wave" viewBox="0 0 140 50" fill="none" stroke="#8f4f6b" stroke-width="1.2">
       <path d="M0 12 Q35 2 70 12 T140 12" />
       <path d="M0 24 Q35 14 70 24 T140 24" />
@@ -627,9 +757,9 @@
     <!-- COLUMNA DERECHA: LIBRO INTERACTIVO -->
     <section class="book-stage">
 
-      <!-- Estado 1: Libro cerrado inclinado hacia la izquierda -->
+      <!-- Estado 1: Libro cerrado -->
       <div class="book-closed-wrapper" id="bookClosedWrapper">
-        <div class="book-closed" id="bookClosed" role="button" tabindex="0" aria-label="Abrir libro interactivo">
+        <div class="book-closed" id="bookClosed" role="button" tabindex="0" aria-label="Abrir cuaderno interactivo">
           <div class="book-spine"></div>
 
           <div class="cover-label">
@@ -638,37 +768,49 @@
           </div>
 
           <div class="cover-tabs">
-            <button type="button" class="cover-tab" data-page="0">Pág 1</button>
-            <button type="button" class="cover-tab" data-page="1">Pág 2</button>
-            <button type="button" class="cover-tab" data-page="2">Pág 3</button>
-            <button type="button" class="cover-tab" data-page="3">Pág 4</button>
+            <button type="button" class="cover-tab" data-spread="0">Pág 1</button>
+            <button type="button" class="cover-tab" data-spread="1">Pág 2</button>
+            <button type="button" class="cover-tab" data-spread="2">Pág 3</button>
+            <button type="button" class="cover-tab" data-spread="3">Pág 4</button>
           </div>
 
           <button type="button" class="open-book-btn" id="openBookBtn">Abrir libro →</button>
         </div>
-        <p class="hint-caption">Haz clic para abrir y explorar nuestras herramientas</p>
+        <p class="hint-caption">Prueba nuestro cuaderno interactivo</p>
       </div>
 
       <!-- Estado 2: Libro abierto -->
       <div class="book-open-wrapper" id="bookOpenWrapper">
-        <div class="book-spread">
-          <div class="page" id="leftPage"></div>
-          <div class="page" id="rightPage"></div>
+        <div class="book-cover-frame">
+          <div class="washi-left"></div>
+          <div class="washi-right"></div>
+
+          <div class="open-side-tabs">
+            <button type="button" class="side-tab t1" title="Ir a página 1" data-spread="0"></button>
+            <button type="button" class="side-tab t2" title="Ir a página 2" data-spread="1"></button>
+            <button type="button" class="side-tab t3" title="Ir a página 3" data-spread="2"></button>
+            <button type="button" class="side-tab t4" title="Ir a página 4" data-spread="3"></button>
+          </div>
+
+          <div class="book-pages-block">
+            <div class="page page-left" id="leftPage"></div>
+            <div class="page page-right" id="rightPage"></div>
+            <div class="page-curl" id="pageCurl" title="Pasar página"></div>
+          </div>
+
+          <div class="bookmark-ribbon"></div>
         </div>
 
-        <div class="page-controls">
+        <div class="book-footer-bar">
           <button type="button" class="ctrl-btn" id="prevBtn">← Anterior</button>
-          <span class="page-indicator" id="pageIndicator">1 / 4</span>
+          <span class="page-indicator" id="pageIndicator">Página 1 / 4</span>
           <button type="button" class="ctrl-btn" id="nextBtn">Siguiente →</button>
         </div>
-        <div style="text-align: center; margin-top: 10px;">
-          <button type="button" class="close-btn" id="closeBookBtn">Cerrar libro</button>
-        </div>
+        <button type="button" class="close-btn" id="closeBookBtn">Cerrar libro</button>
       </div>
 
     </section>
 
-    <!-- Ramita decorativa -->
     <svg class="deco-leaf" viewBox="0 0 100 100" fill="none" stroke="#8f4f6b" stroke-width="1.2">
       <path d="M80 95 Q55 55 15 15" />
       <path d="M62 72 Q45 78 38 64 Q52 60 62 72 Z" />
@@ -678,38 +820,74 @@
   </main>
 
   <script>
-    const pages = [
+    const spreads = [
       {
-        leftKicker: "Página 1 · Antes",
-        leftTitle: "Llega tal como estás",
-        leftBody: "No hace falta que traigas todo ordenado ni que sepas explicar exactamente qué te pasa. Empezamos desde donde te encuentras hoy.",
-        rightKicker: "En sesión",
-        rightNote: "Un espacio confidencial, cálido y sin juicios para poner palabras a lo que te ronda la cabeza."
+        left: `
+          <span class="page-kicker">Saturación mental</span>
+          <svg class="page-svg" viewBox="0 0 220 150" fill="none" stroke="#2a1826" stroke-width="1.6" stroke-linecap="round">
+            <path d="M95,75 C40,20 160,10 140,85 C120,150 25,115 65,45 C105,-10 175,95 95,120 C15,135 20,25 110,35 C175,45 145,135 70,115 C15,95 75,15 130,55 C165,80 150,120 195,105" opacity="0.85"/>
+            <path d="M60,80 C30,55 110,20 125,75 C140,125 50,120 80,55 C110,5 160,65 115,95" opacity="0.7"/>
+          </svg>
+          <p style="font-size:0.8rem; margin-top:4px;"><strong>El bucle:</strong> cuando la cabeza no para de dar vueltas a lo mismo.</p>
+        `,
+        right: `
+          <svg class="page-svg" viewBox="0 0 220 110" fill="none" stroke="#473342" stroke-width="1.6" stroke-linecap="round">
+            <path d="M20,90 C60,70 40,45 100,40 C150,36 125,18 190,15" />
+            <path d="M20,96 C65,78 52,54 108,48 C158,43 136,26 196,22" opacity="0.55"/>
+            <circle cx="192" cy="14" r="9" opacity="0.7"/>
+            <path d="M180,14 H174 M204,14 H210 M192,2 V-2" opacity="0.5"/>
+          </svg>
+          <div class="page-note">Avanzamos<br/>a tu ritmo.</div>
+        `
       },
       {
-        leftKicker: "Página 2 · Rumia",
-        leftTitle: "Aparcar el pensamiento",
-        leftBody: "Cuando la cabeza no se apaga, no luchamos contra el bucle: aprendemos a identificarlo y darle un lugar concreto.",
-        rightKicker: "Mini-ejercicio",
-        rightNote: "1. Escríbelo en una línea.\n2. Pregúntate: ¿es un hecho o una suposición?\n3. Volvemos a ello más tarde."
+        left: `
+          <span class="page-kicker">Antes de empezar</span>
+          <h3>Llega tal como estás</h3>
+          <p>No hace falta que traigas todo ordenado ni que sepas explicar exactamente qué te pasa. Empezamos desde donde te encuentras hoy.</p>
+        `,
+        right: `
+          <span class="page-kicker">En sesión</span>
+          <div class="page-paper-note">
+            Un espacio confidencial, cercano y sin juicios para poner palabras a lo que te ronda la cabeza y trabajar con herramientas prácticas.
+          </div>
+        `
       },
       {
-        leftKicker: "Página 3 · Mito vs. Realidad",
-        leftTitle: "No hay que esperar al límite",
-        leftBody: "«Solo se va a terapia cuando ya no puedes más» es un mito muy extendido que nos hace sufrir más tiempo del necesario.",
-        rightKicker: "Realidad",
-        rightNote: "También es un lugar para prevenir, entender cómo funcionas y ganar herramientas prácticas para tu día a día."
+        left: `
+          <span class="page-kicker">Mini-ejercicio · Rumia</span>
+          <h3>Aparcar el pensamiento</h3>
+          <p>Cuando aparezca el bucle mental, no luches contra él: obsérvalo y dale un lugar concreto.</p>
+        `,
+        right: `
+          <span class="page-kicker">Paso a paso</span>
+          <div class="page-paper-note">
+            1. Escríbelo en una línea.<br/>
+            2. ¿Es un hecho o una suposición?<br/>
+            3. Volvemos a ello más tarde.
+          </div>
+        `
       },
       {
-        leftKicker: "Página 4 · A tu ritmo",
-        leftTitle: "Hábitos que suman paz",
-        leftBody: "Trabajamos gestión emocional, autocuidado realista y una relación más sana con las pantallas y el tiempo libre.",
-        rightKicker: "Siguiente paso",
-        rightNote: "Si esto resuena contigo, podemos hablar sin compromiso sobre cómo adaptar las sesiones a ti."
+        left: `
+          <span class="page-kicker">Hábitos y calma</span>
+          <h3>No hay que esperar al límite</h3>
+          <p>La terapia también es un espacio para prevenir, entender cómo funcionas y cuidar tu relación con las pantallas y el descanso.</p>
+        `,
+        right: `
+          <span class="page-kicker">¿Empezamos?</span>
+          <div class="page-note" style="font-size:1.05rem;">
+            Escríbeme y lo adaptamos a ti.
+          </div>
+        `
       }
     ];
 
-    let currentPage = 0;
+    // Lista plana de páginas individuales para móvil
+    const singlePages = spreads.flatMap((s) => [s.left, s.right]);
+
+    let currentSpread = 0;
+    let currentSingle = 0;
 
     const bookClosedWrapper = document.getElementById("bookClosedWrapper");
     const bookOpenWrapper = document.getElementById("bookOpenWrapper");
@@ -718,30 +896,40 @@
     const closeBookBtn = document.getElementById("closeBookBtn");
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
+    const pageCurl = document.getElementById("pageCurl");
     const leftPage = document.getElementById("leftPage");
     const rightPage = document.getElementById("rightPage");
     const pageIndicator = document.getElementById("pageIndicator");
-    const coverTabs = document.querySelectorAll(".cover-tab");
 
-    function renderPage(index) {
-      const p = pages[index];
-      leftPage.innerHTML = `
-        <span class="page-kicker">${p.leftKicker}</span>
-        <h3>${p.leftTitle}</h3>
-        <p>${p.leftBody}</p>
-      `;
-      rightPage.innerHTML = `
-        <span class="page-kicker">${p.rightKicker}</span>
-        <div class="page-note">${p.rightNote.replace(/\n/g, "<br>")}</div>
-      `;
-      pageIndicator.textContent = `${index + 1} / ${pages.length}`;
-      prevBtn.disabled = index === 0;
-      nextBtn.disabled = index === pages.length - 1;
+    function isMobile() {
+      return window.innerWidth <= 900;
     }
 
-    function openBook(pageIndex = 0) {
-      currentPage = pageIndex;
-      renderPage(currentPage);
+    function renderBook() {
+      if (isMobile()) {
+        // Modo móvil: 1 sola página vertical realista
+        leftPage.classList.remove("mobile-hidden");
+        rightPage.classList.add("mobile-hidden");
+        leftPage.innerHTML = singlePages[currentSingle];
+        pageIndicator.textContent = `Página ${currentSingle + 1} / ${singlePages.length}`;
+        prevBtn.disabled = currentSingle === 0;
+        nextBtn.disabled = currentSingle === singlePages.length - 1;
+      } else {
+        // Modo escritorio: libro abierto a doble página
+        leftPage.classList.remove("mobile-hidden");
+        rightPage.classList.remove("mobile-hidden");
+        leftPage.innerHTML = spreads[currentSpread].left;
+        rightPage.innerHTML = spreads[currentSpread].right;
+        pageIndicator.textContent = `Página ${currentSpread + 1} / ${spreads.length}`;
+        prevBtn.disabled = currentSpread === 0;
+        nextBtn.disabled = currentSpread === spreads.length - 1;
+      }
+    }
+
+    function openBook(spreadIndex = 0) {
+      currentSpread = spreadIndex;
+      currentSingle = spreadIndex * 2;
+      renderBook();
       bookClosedWrapper.style.display = "none";
       bookOpenWrapper.style.display = "block";
     }
@@ -749,6 +937,34 @@
     function closeBook() {
       bookOpenWrapper.style.display = "none";
       bookClosedWrapper.style.display = "flex";
+    }
+
+    function goNext() {
+      if (isMobile()) {
+        if (currentSingle < singlePages.length - 1) {
+          currentSingle++;
+          currentSpread = Math.floor(currentSingle / 2);
+          renderBook();
+        }
+      } else if (currentSpread < spreads.length - 1) {
+        currentSpread++;
+        currentSingle = currentSpread * 2;
+        renderBook();
+      }
+    }
+
+    function goPrev() {
+      if (isMobile()) {
+        if (currentSingle > 0) {
+          currentSingle--;
+          currentSpread = Math.floor(currentSingle / 2);
+          renderBook();
+        }
+      } else if (currentSpread > 0) {
+        currentSpread--;
+        currentSingle = currentSpread * 2;
+        renderBook();
+      }
     }
 
     openBookBtn.addEventListener("click", (e) => {
@@ -764,27 +980,21 @@
       }
     });
 
-    coverTabs.forEach((tab) => {
-      tab.addEventListener("click", (e) => {
+    document.querySelectorAll("[data-spread]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        const idx = Number(tab.dataset.page);
-        openBook(idx);
+        openBook(Number(btn.dataset.spread));
       });
     });
 
     closeBookBtn.addEventListener("click", closeBook);
+    prevBtn.addEventListener("click", goPrev);
+    nextBtn.addEventListener("click", goNext);
+    pageCurl.addEventListener("click", goNext);
 
-    prevBtn.addEventListener("click", () => {
-      if (currentPage > 0) {
-        currentPage--;
-        renderPage(currentPage);
-      }
-    });
-
-    nextBtn.addEventListener("click", () => {
-      if (currentPage < pages.length - 1) {
-        currentPage++;
-        renderPage(currentPage);
+    window.addEventListener("resize", () => {
+      if (bookOpenWrapper.style.display === "block") {
+        renderBook();
       }
     });
   </script>
